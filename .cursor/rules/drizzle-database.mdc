@@ -1,0 +1,11 @@
+---
+alwaysApply: true
+---
+# Database Access
+
+All database interactions must use Drizzle ORM with the schema defined in [src/db/schema.ts](mdc:src/db/schema.ts).
+
+- Define and update tables, columns, and relations only in that schema file
+- Query and mutate data with Drizzle query builders and relational queries against those schema tables (`decksTable`, `cardsTable`, etc.)
+- Do not use raw SQL clients, ad-hoc SQL strings, or other ORMs for application data access
+- Keep schema and database in sync with Drizzle Kit (e.g. `npx drizzle-kit push`) via [drizzle.config.ts](mdc:drizzle.config.ts)

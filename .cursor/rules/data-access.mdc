@@ -1,0 +1,21 @@
+---
+alwaysApply: true
+---
+# Data Access Patterns
+
+## Reads: Server Components only
+
+All data retrieval must happen in Server Components (or other server-only modules they call). Do not fetch application data from Client Components, browser `fetch` to internal APIs for reads, or client-side ORM/database clients.
+
+## Writes: Server Actions only
+
+All inserts, updates, and deletes against the database must go through Server Actions (`"use server"`). Do not mutate data from Client Components directly, from Route Handlers used as a substitute for mutations, or via ad-hoc API routes when a Server Action is appropriate.
+
+## Validation: Zod required
+
+All data validation must use Zod.
+
+- Define Zod schemas for any input that reaches a Server Action
+- Parse or safely parse that input with Zod inside the Server Action before touching the database
+- Infer TypeScript types from Zod schemas (e.g. `z.infer<typeof schema>`) and use those types for Server Action parameters
+- Do **not** type Server Action arguments as `FormData`. Accept a typed object (validated by Zod) instead

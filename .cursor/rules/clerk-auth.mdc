@@ -1,0 +1,23 @@
+---
+alwaysApply: true
+---
+# Authentication & Authorization
+
+All authentication is handled by Clerk (`@clerk/nextjs`). Do not add custom auth systems, session stores, or password flows.
+
+## Auth setup
+
+- Wrap the app with `ClerkProvider` in [src/app/layout.tsx](mdc:src/app/layout.tsx)
+- Protect routes and API traffic with `clerkMiddleware` in [src/proxy.ts](mdc:src/proxy.ts)
+- On the server, use `auth()` / `currentUser()` from `@clerk/nextjs/server` (e.g. `await auth.protect()` on protected pages)
+
+## Data ownership (critical)
+
+Users must only read or mutate data that belongs to them. Never return or modify another user's records.
+
+- Owner identity is the Clerk user id (`userId` from `auth()`)
+- User-owned tables (e.g. `decksTable` in [src/db/schema.ts](mdc:src/db/schema.ts)) store that id in a `userId` column
+- Every query and mutation must scope by the authenticated `userId` (filter on insert/select/update/delete)
+- For child records without a direct `userId` (e.g. cards under decks), enforce ownership through the parent (verify the related deck belongs to the current user before any card access)
+- Do not trust client-supplied user ids for authorization; always take `userId` from Clerk on the server
+- Unauthenticated requests must not access protected data; redirect or reject as appropriate

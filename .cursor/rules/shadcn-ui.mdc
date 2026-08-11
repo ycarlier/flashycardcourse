@@ -1,0 +1,23 @@
+---
+alwaysApply: true
+---
+# UI Components
+
+This project uses shadcn/ui for all UI elements.
+
+If shadcn/ui is not initialized, run:
+```bash
+npx shadcn@latest init
+```
+
+If a component is not yet installed, add it before using it:
+```bash
+npx shadcn@latest add <component-name>
+```
+
+For example, to add the button component:
+```bash
+npx shadcn@latest add button
+```
+
+Always prefer shadcn/ui components over custom or third-party alternatives.
